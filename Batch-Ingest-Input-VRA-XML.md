@@ -176,10 +176,10 @@ In some cases, it may work perfectly to include extra elements or remove an elem
 
 **Validations on each tif** - these errors raised individually for each image as the batch is being processed - (so these messages would be seen in Sidekiq)
 
-* Checks for .xml file with matching name to the .tif file
-* Checks for accession number by looking in `xml.xpath("//vra:refid[@source=\"Accession\"]")`
-* Validates VRA against [XSD](https://www.loc.gov/standards/vracore/vra-strict.xsd)
-* Checks for existing image (or work) with same accession number
+* Checks for .xml file with matching name to the .tif file (Error: 'XML file does not exist')
+* Checks for accession number by looking in `xml.xpath("//vra:refid[@source=\"Accession\"]")` (Error: 'No accession'
+* Validates VRA against [XSD](https://www.loc.gov/standards/vracore/vra-strict.xsd) (Error: 'Invalid VRA')
+* Checks for existing image (or work) with same accession number (Error: 'Existing image found with this accession number: ')
 
 **Required fields/content validations**  - Images does not validate any element for content. (Note the difference from Menu, which requires content in certain fields: creation date, agent name, title)
 
@@ -260,7 +260,7 @@ The VRA XML file does not pass through the Images application unaltered, it is t
 ## Gotchas/Known Issues
 
 * VRA Work record created during failed batch ingest (in specific cases) is not removed from the Images application. Upon retrying the import, the error `Existing image found with this accession number...` will be seen. This is due to the orphaned _work_ record. (will be fixed with [issue #347](https://github.com/nulib/images/issues/347) )
-* Sometimes the subsequent errors seen in Sidekiq on retries will not be reflective of the initial problem.
+* Sometimes the subsequent errors seen in Sidekiq on retries will not be the same as the initial error and not be reflective of the initial problem.
 
 
 
