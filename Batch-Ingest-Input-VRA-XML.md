@@ -254,7 +254,7 @@ The VRA XML file does not pass through the Images application unaltered, it is t
 | `Had a problem saving #{tiff_file}: #{e.message}` | Catch all for many errors that could occur during the datastream creation and image copying/moving. The specific error message should give more indication. |
 | `Invalid VRA` | The VRA in input file does not validate against the [XSD](https://www.loc.gov/standards/vracore/vra-strict.xsd) | 
 | `The resulting VRA Work datastream does not validate. Validation error...` (coming with [issue #350](https://github.com/nulib/images/issues/350))| The transformed Work XML does not validate against the [XSD](https://www.loc.gov/standards/vracore/vra-strict.xsd) |
-| `The resulting VRA image datastream does not validate. Validation error...` (coming with [issue #350](https://github.com/nulib/images/issues/350)) |  The transformed Work XML does not validate against the [XSD](https://www.loc.gov/standards/vracore/vra-strict.xsd) |
+| `The resulting VRA image datastream does not validate. Validation error...` (coming with [issue #350](https://github.com/nulib/images/issues/350)) |  The transformed Image XML does not validate against the [XSD](https://www.loc.gov/standards/vracore/vra-strict.xsd) |
 | `NoMethodError: undefined method 'set_attribute' for nil:NilClass` | One possible cause is not including the relationSet |
 
 ## Gotchas/Known Issues
