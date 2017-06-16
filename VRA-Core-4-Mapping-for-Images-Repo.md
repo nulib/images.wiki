@@ -10,7 +10,7 @@
 |_Date_|`vra:dateSet/vra:display`|**Yes**||**Yes**
 ||`vra:dateSet/vra:date/vra:type=" "/vra:earliestDate`|**Yes**|ISO 8601|No
 ||`vra:dateSet/vra:date/vra:type=" "/vra:latestDate`|No|ISO 8601|No
-|_Style period_|vra:stylePeriodSet/vr:stylePeriod[@vocab="" @refid=" "]|No|AAT|**Yes**
+|_Style period_|`vra:stylePeriodSet/vr:stylePeriod[@vocab="" @refid=" "]`|No|AAT|**Yes**
 |_Technique_|`vra:techniqueSet/vra:technique[@vocab="AAT" @refid=" "]`|No|AAT|**Yes**
 |_Material_|`vra:materialSet/vra:material`|No||No
 |_Measurements_|`vra:measurementsSet/vra:measurements`|No||No
